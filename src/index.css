@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/* Only what Tailwind can't handle via utility classes */
+#map {
+  height: 500px;
+  width: 100%;
+  border-radius: 8px;
+}
+
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  position: fixed;
+  z-index: 1001;
+  display: none;
+  flex-direction: column;
+  background: #fff;
+  border-right: 1px solid #EDEBE9;
+  transition: transform 0.3s ease;
+}
+
+@media (max-width: 850px) {
+  .sidebar {
+    display: flex !important;
+    transform: translateX(-100%);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .top-bar {
+    display: flex !important;
+  }
+  .main-content {
+    padding-top: 75px !important;
+    margin-left: 0 !important;
+  }
+}
